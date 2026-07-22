@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-key="shopPageTitle">Tech Store - Home</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <img src="logo.jpg" alt="Logo">
+        </div>
+        <nav class="navigation">
+            <ul>
+                <li><a href="index.html" data-key="navHome">Home</a></li>
+                <li><a href="shop.html" data-key="navShop">Shop</a></li>
+                <li><a href="contact.html" data-key="navContact">Contact</a></li>
+                <li><a href="admin.html" data-key="navAdmin">Admin</a></li>
+                <li id="cart-display-container">
+                    <a href="cart.html" id="cart-display">
+                        <i class="fas fa-shopping-cart"></i> 0
+                    </a>
+                </li>
+                <li>
+                    <select id="language-selector" onchange="changeLanguage(this.value)" style="padding: 5px; border-radius: 4px; font-weight: bold; cursor: pointer; margin-left: 10px;">
+                        <option value="en">EN</option>
+                        <option value="am">አማ</option>
+                    </select>
+                </li>
+            </ul>
+        </nav>
+        <div class="clear-float"></div>
+    </header>
+
+    <main style="display: block; padding: 0;">
+        <section class="hero-container">
+            <div class="hero-content">
+                <span class="hero-badge" data-key="specialProductsTitle">Special Products</span>
+                <h1 data-key="heroTitle">Give the Gift of Choice</h1>
+                <p data-key="heroDesc">Upgrade your life, one premium gadget at a time. Discover high-end audio, smartphones, and accessories curated for you.</p>
+                <a href="shop.html" class="btn-primary">
+                    <span data-key="shopCatalogBtn">Shop Catalog</span> 
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="hero-image-panel" style="text-align: center;">
+                <img src="logo.jpg" alt="RB Gadgets and Electronics" style="max-width: 100%; height: auto; max-height: 400px; object-fit: contain;">
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal - Login</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .login-body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+        }
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .login-header i {
+            font-size: 48px;
+            color: #3b82f6;
+            margin-bottom: 15px;
+        }
+        .login-header h2 {
+            font-size: 24px;
+            color: #0f172a;
+            font-weight: 700;
+        }
+        .login-header p {
+            color: #64748b;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        .error-message {
+            background-color: #fee2e2;
+            color: #ef4444;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body class="login-body">
+
+    <div class="login-container">
+        <div class="login-header">
+            <i class="fas fa-user-shield"></i>
+            <h2>Admin Area Login</h2>
+            <p>Please enter your credentials to manage inventory</p>
+        </div>
+
+        <div id="login-error-box" class="error-message">
+            <i class="fas fa-exclamation-circle"></i> Invalid administration credentials.
+        </div>
+
+        <form id="admin-login-form" onsubmit="handleAdminLogin(event)">
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> Username</label>
+                <input type="text" id="login-username" required placeholder="Enter username">
+            </div>
+            <div class="form-group" style="margin-bottom: 25px;">
+                <label><i class="fas fa-lock"></i> Password</label>
+                <input type="password" id="login-password" required placeholder="Enter password">
+            </div>
+            <button type="submit" class="btn-submit" style="background-color: #3b82f6;">
+                <i class="fas fa-sign-in-alt"></i> Access Dashboard
+            </button>
+        </form>
+    </div>
+
+    <script>
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            
+            const user = document.getElementById("login-username").value;
+            const pass = document.getElementById("login-password").value;
+            const errorBox = document.getElementById("login-error-box");
+
+            // Define your secure administration username and password here
+            if (user === "admin" && pass === "password123") {
+                localStorage.setItem("isAdminAuthenticated", "true");
+                window.location.href = "admin.html";
+            } else {
+                errorBox.style.display = "flex";
+            }
+        }
+    </script>
+</body>
+</html>

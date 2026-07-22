@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-key="shopPageTitle">Tech Store - Shop Catalog</title>
+    <link rel="stylesheet" href="shop.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <img src="logo.jpg" alt="Logo">
+        </div>
+        <nav class="navigation">
+            <ul>
+                <li><a href="index.html" data-key="navHome">Home</a></li>
+                <li><a href="shop.html" data-key="navShop">Shop</a></li>
+                <li><a href="contact.html" data-key="navContact">Contact</a></li>
+                <li><a href="admin.html" data-key="navAdmin">Admin</a></li>
+                <li id="cart-display-container">
+                    <a href="cart.html" id="cart-display">
+                        <i class="fas fa-shopping-cart"></i> 0
+                    </a>
+                </li>
+                <li>
+                    <select id="language-selector" onchange="changeLanguage(this.value)" style="padding: 5px; border-radius: 4px; font-weight: bold; cursor: pointer; margin-left: 10px;">
+                        <option value="en">EN</option>
+                        <option value="am">አማ</option>
+                    </select>
+                </li>
+            </ul>
+        </nav>
+        <div class="clear-float"></div>
+    </header>
+
+    <section id="products" class="products-section">
+        <script>
+        function renderShopCatalogItems() {
+            const shopContainer = document.getElementById("dynamic-shop-catalog-container");
+            if (!shopContainer) return;
+
+            let products = JSON.parse(localStorage.getItem("customStoreCatalogItems")) || [];
+            let activeLang = localStorage.getItem("selectedLanguageSetting") || "en";
+
+            if (products.length === 0) {
+                shopContainer.innerHTML = `<div style="text-align: center; padding: 40px; color: #777; width:100%;">No products found in the database. Add some via Admin panel!</div>`;
+                return;
+            }
+
+            let htmlContent = "";
+            products.forEach(product => {
+                let displayName = activeLang === "am" ? product.nameAm : product.nameEn;
+                
+                htmlContent += `
+                    <div class="product-item">
+                        <img src="${product.image}" alt="${displayName}" onerror="this.src='logo.jpg'">
+                        <h3>${displayName}</h3>
+                        <div class="price-label">ETB ${product.price.toLocaleString(undefined, {minimumFractionDigits: 2})}</div>
+                        <button onclick="addToCart('${product.nameEn.replace(/'/g, "\\'")}', ${product.price}, '${product.image}')">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                `;
+            });
+
+            shopContainer.innerHTML = htmlContent;
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderShopCatalogItems();
+        });
+
+        const originalApplyLanguageUI = window.applyLanguageUI;
+        window.applyLanguageUI = function(lang) {
+            if (typeof originalApplyLanguageUI === "function") {
+                originalApplyLanguageUI(lang);
+            }
+            renderShopCatalogItems();
+        };
+    </script>
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="product-search" data-placeholder-key="placeholderName" placeholder="Search products..." onkeyup="filterProducts()">
+        </div>
+
+        <div class="catalog-group">
+            <h2 class="row-heading" data-key="electronicsHeading">Electronics & Audio</h2>
+            
+            <div class="product-item">
+                <img src="iphone 17 pro max.jpg" alt="iPhone 17 Pro Max">
+                <h3>iPhone 17 Pro Max</h3>
+                <p class="price-label">ETB 160,000</p>
+                <button onclick="addToCart('iPhone 17 Pro Max', '160000', 'iphone 17 pro max.jpg')">
+                    <i class="fas fa-cart-plus"></i>
+                </button>
+            </div>
+
+            <div class="product-item">
+                <img src="samsung galaxy s26 ultra.jpg" alt="Samsung Galaxy S26 Ultra">
+                <h3>Galaxy S26 Ultra</h3>
+                <p class="price-label">ETB 175,000</p>
+                <button onclick="addToCart('Samsung Galaxy S26 Ultra', '175000', 'samsung galaxy s26 ultra.jpg')">
+                    <i class="fas fa-cart-plus"></i>
+                </button>
+            </div>
+
+            <div class="product-item">
+                <img src="google pixel 10 pro.jpg" alt="Google Pixel 10 Pro">
+                <h3>Pixel 10 Pro</h3>
+                <p class="price-label">ETB 120,000</p>
+                <button onclick="addToCart('Pixel 10 Pro', '120000', 'google pixel 10 pro.jpg')">
+                    <i class="fas fa-cart-plus"></i>
+                </button>
+            </div>
+
+            <div class="product-item">
+                <img src="ipad pro.jpg" alt="iPad Pro">
+                <h3>iPad Pro</h3>
+                <p class="price-label">ETB 125,000</p>
+                <button onclick="addToCart('iPad Pro', '125000', 'ipad pro.jpg')">
+                    <i class="fas fa-cart-plus"></i>
+                </button>
+            </div>
+
+            <div class="product-item">
+                <img src="sony wh.jpg" alt="Sony WH-1000XM5">
+                <h3>Sony WH-1000XM5</h3>
+                <p class="price-label">ETB 45,000</p>
+                <button onclick="addToCart('Sony WH-1000XM5', '45000', 'sony wh.jpg')">
+                    <i class="fas fa-cart-plus"></i>
+                </button>
+            </div>
+
+            <div class="product-item">
+                <img src="jbl flip 6.jpg" alt="JBL Flip 6">
+                <h3>JBL Flip 6</h3>
+                <p class="price-label">ETB 14,000</p>
+                <button onclick="addToCart('JBL Flip 6', '14000', 'jbl flip 6.jpg')">
+                    <i class="fas fa-cart-plus"></i>
+                </button>
+            </div>
+
+            <div class="product-item">
+                <img src="Galaxy watch.jpg" alt="Galaxy watch">
+                <h3>Galaxy watch</h3>
+                <p class="price-label">ETB 35,445</p>
+                <button onclick="addToCart('Galaxy Watch', '35445', 'Galaxy watch.jpg')">
+                    <i class="fas fa-cart-plus"></i>
+                </button>
+            </div>
+
+            <div class="product-item">
+                <img src="neckband-headphones.jpg" alt="neckband-headphones">
+                <h3>Neckband headphones</h3>
+                <p class="price-label">ETB 35,445</p>
+                <button onclick="addToCart('Neckband Headphones', '35445', 'neckband-headphones.jpg')">
+                    <i class="fas fa-cart-plus"></i>
+                </button>
+            </div>
+
+            <div class="product-item">
+                <img src="headset.jpg" alt="headset">
+                <h3>White Headset (AirPods Max style)</h3>
+                <p class="price-label">ETB 68,000</p>
+                <button onclick="addToCart('White Headset', '68000', 'headset.jpg')">
+                    <i class="fas fa-cart-plus"></i>
+                </button>
+            </div>
+
+            <div class="product-item">
+                <img src="red1.jpg" alt="red1">
+                <h3>Redmi Type-C Earphone</h3>
+                <p class="price-label">ETB 1,200</p>
+                <button onclick="addToCart('Redmi Type-C Earphone', '1200', 'red1.jpg')">
+                    <i class="fas fa-cart-plus"></i>
+                </button>
+            </div>
+
+            <div class="product-item">
+                <img src="red.jpg" alt="red">
+                <h3>Redmi Earbuds</h3>
+                <p class="price-label">ETB 3,500</p>
+                <button onclick="addToCart('Redmi Earbuds', '3500', 'red.jpg')">
+                    <i class="fas fa-cart-plus"></i>
+                </button>
+            </div>
+            <div class="clear-float"></div>
+        </div>
+
+        <div class="catalog-group">
+            <h2 class="row-heading" data-key="computersHeading">Computers, Gaming & Lifestyle</h2>
+            
+            <div class="product-item">
+                <img src="macbook-pro-16-inch.jpg" alt="macbook-pro-16-inch">
+                <h3>Macbook pro 16inch</h3>
+                <p class="price-label">ETB 390,000</p>
+                <button onclick="addToCart('MacBook Pro 16-inch', '390000', 'macbook-pro-16-inch.jpg')">
+                    <i class="fas fa-cart-plus"></i>
+                </button>
+            </div>
+
+            <div class="product-item">
+                <img src="desktop-monitor.jpg" alt="desktop-monitor">
+                <h3>Desktop monitor</h3>
+                <p class="price-label">ETB 22,000</p>
+                <button onclick="addToCart('Desktop Monitor', '22000', 'desktop-monitor.jpg')">
+                    <i class="fas fa-cart-plus"></i>
+                </button>
+            </div>
+
+            <div class="product-item">
+                <img src="keyboard-mouse.jpg" alt="keyboard-mouse">
+                <h3>Keyboard with Mouse</h3>
+                <p class="price-label">ETB 3,500</p>
+                <button onclick="addToCart('Keyboard with Mouse', '3500', 'keyboard-mouse.jpg')">
+                    <i class="fas fa-cart-plus"></i>
+                </button>
+            </div>
+
+            <div class="product-item">
+                <img src="laptop-stand.jpg" alt="laptop-stand">
+                <h3>Laptop-stand with Fan</h3>
+                <p class="price-label">ETB 4,000</p>
+                <button onclick="addToCart('Laptop-stand with Fan', '4000', 'laptop-stand.jpg')">
+                    <i class="fas fa-cart-plus"></i>
+                </button>
+            </div>
+
+            <div class="product-item">
+                <img src="airpods-cover.jpg" alt="airpods-cover">
+                <h3>Airpods cover</h3>
+                <p class="price-label">ETB 800</p>
+                <button onclick="addToCart('Airpods Cover', '800', 'airpods-cover.jpg')">
+                    <i class="fas fa-cart-plus"></i>
+                </button>
+            </div>
+
+            <div class="product-item">
+                <img src="Playstation.jpg" alt="PlayStation 5">
+                <h3>PlayStation 5</h3>
+                <p class="price-label">ETB 75,000</p>
+                <button onclick="addToCart('PlayStation 5', '75000', 'Playstation.jpg')">
+                    <i class="fas fa-cart-plus"></i>
+                </button>
+            </div>
+
+            <div class="product-item">
+                <img src="vr-headset.jpg" alt="VR Headset">
+                <h3>VR Headset (Meta Quest style)</h3>
+                <p class="price-label">ETB 65,000</p>
+                <button onclick="addToCart('VR Headset (Meta Quest style)', '65000', 'vr-headset.jpg')">
+                    <i class="fas fa-cart-plus"></i>
+                </button>
+            </div>
+
+            <div class="product-item">
+                <img src="game-stick-y6.jpg" alt="game stick y6">
+                <h3>Game Stick/s (Retro HDMI)</h3>
+                <p class="price-label">ETB 35,445</p>
+                <button onclick="addToCart('Game Stick/s (Retro HDMI)', '35445', 'game-stick-y6.jpg')">
+                    <i class="fas fa-cart-plus"></i>
+                </button>
+            </div>
+
+            <div class="product-item">
+                <img src="dji-mini-4-pro.jpg" alt="dji-mini-4-pro">
+                <h3>DJI Mini 4 Pro</h3>
+                <p class="price-label">ETB 120,000</p>
+                <button onclick="addToCart('DJI Mini 4 Pro', '120000', 'dji-mini-4-pro.jpg')">
+                    <i class="fas fa-cart-plus"></i>
+                </button>
+            </div>
+
+            <div class="product-item">
+                <img src="camera.jpg" alt="camera">
+                <h3>Camera</h3>
+                <p class="price-label">ETB 90,000</p>
+                <button onclick="addToCart('Camera', '90000', 'camera.jpg')">
+                    <i class="fas fa-cart-plus"></i>
+                </button>
+            </div>
+
+            <div class="product-item">
+                <img src="tripod.jpg" alt="tripod">
+                <h3>Tripod black</h3>
+                <p class="price-label">ETB 4,500</p>
+                <button onclick="addToCart('Tripod black', '4500', 'tripod.jpg')">
+                    <i class="fas fa-cart-plus"></i>
+                </button>
+            </div>
+
+            <div class="product-item">
+                <img src="lightring.jpg" alt="lightring">
+                <h3>Lightring</h3>
+                <p class="price-label">ETB 5,000</p>
+                <button onclick="addToCart('Lightring', '5000', 'lightring.jpg')">
+                    <i class="fas fa-cart-plus"></i>
+                </button>
+            </div>
+
+            <div class="product-item">
+                <img src="security-camera.jpg" alt="security-camera">
+                <h3>Security camera</h3>
+                <p class="price-label">ETB 6,000</p>
+                <button onclick="addToCart('Security Camera', '6000', 'security-camera.jpg')">
+                    <i class="fas fa-cart-plus"></i>
+                </button>
+            </div>
+
+            <div class="product-item">
+                <img src="heat-press.jpg" alt="heat-press">
+                <h3>Heat press</h3>
+                <p class="price-label">ETB 45,000</p>
+                <button onclick="addToCart('Heat Press', '45000', 'heat-press.jpg')">
+                    <i class="fas fa-cart-plus"></i>
+                </button>
+            </div>
+
+            <div class="product-item">
+                <img src="hobby-lamp.jpg" alt="hobby-lamp">
+                <h3>Hobby lamp</h3>
+                <p class="price-label">ETB 5,445</p>
+                <button onclick="addToCart('Hobby lamp', '5445', 'hobby-lamp.jpg')">
+                    <i class="fas fa-cart-plus"></i>
+                </button>
+            </div>
+            <div class="clear-float"></div>
+        </div>
+    </section>
+
+    <script src="script.js?v=2"></script>
+</body>
+</html>

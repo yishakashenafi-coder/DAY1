@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-key="contactPageTitle">Tech Store - Contact Us</title>
+    <link rel="stylesheet" href="contact.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <img src="logo.jpg" alt="Logo">
+        </div>
+        <nav class="navigation">
+            <ul>
+                <li><a href="index.html" data-key="navHome">Home</a></li>
+                <li><a href="shop.html" data-key="navShop">Shop</a></li>
+                <li><a href="contact.html" data-key="navContact">Contact</a></li>
+                <li><a href="admin.html" data-key="navAdmin">Admin</a></li>
+                <li id="cart-display-container">
+                    <a href="cart.html" id="cart-display">
+                        <i class="fas fa-shopping-cart"></i> 0
+                    </a>
+                </li>
+                <li>
+                    <select id="language-selector" onchange="changeLanguage(this.value)" style="padding: 5px; border-radius: 4px; font-weight: bold; cursor: pointer; margin-left: 10px;">
+                        <option value="en">EN</option>
+                        <option value="am">አማ</option>
+                    </select>
+                </li>
+            </ul>
+        </nav>
+        <div class="clear-float"></div>
+    </header>
+
+    <main class="contact-wrapper">
+        <div class="contact-info-panel">
+            <h2 data-key="contactInfoTitle">Get in Touch</h2>
+            <p data-key="contactInfoDesc">Have questions about the iPhone 17 Pro Max or delivery details? Reach out to our store support crew directly.</p>
+            <div class="info-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                    <h4>Address</h4>
+                    <p data-key="contactAddress">Bole, Addis Ababa, Ethiopia</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-clock"></i>
+                <div>
+                    <h4>Store Hours</h4>
+                    <p data-key="contactHours">Mon - Sat: 9:00 AM - 7:00 PM</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form-panel">
+            <h3 data-key="contactFormTitle">Send a Message</h3>
+            <form onsubmit="event.preventDefault(); alert('Message sent successfully!'); this.reset();">
+                <div class="form-field">
+                    <label data-key="labelYourName">Your Name</label>
+                    <input type="text" data-placeholder-key="placeholderName" required placeholder="John Doe">
+                </div>
+                <div class="form-field">
+                    <label data-key="labelEmailAddress">Email Address</label>
+                    <input type="email" data-placeholder-key="placeholderEmail" required placeholder="john@example.com">
+                </div>
+                <div class="form-field">
+                    <label data-key="labelMessage">Message</label>
+                    <textarea data-placeholder-key="placeholderMessage" required placeholder="Write your message here..."></textarea>
+                </div>
+                <button type="submit" class="btn-send" data-key="btnSendMessage">Send Message</button>
+            </form>
+        </div>
+    </main>
+
+    <script src="script.js?v=2"></script>
+</body>
+</html>

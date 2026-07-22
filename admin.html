@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-key="navAdmin">Tech Store - Admin Panel</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        if (localStorage.getItem("isAdminAuthenticated") !== "true") {
+            window.location.href = "login.html";
+        }
+    </script>
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <img src="logo.jpg" alt="Logo">
+        </div>
+        <nav class="navigation">
+            <ul>
+                <li><a href="index.html" data-key="navHome">Home</a></li>
+                <li><a href="shop.html" data-key="navShop">Shop</a></li>
+                <li><a href="contact.html" data-key="navContact">Contact</a></li>
+                <li><a href="admin.html" data-key="navAdmin">Admin</a></li>
+                <li id="cart-display-container">
+                    <a href="cart.html" id="cart-display">
+                        <i class="fas fa-shopping-cart"></i> 0
+                    </a>
+                </li>
+                <li>
+                    <select id="language-selector" onchange="changeLanguage(this.value)" style="padding: 5px; border-radius: 4px; font-weight: bold; cursor: pointer; margin-left: 10px;">
+                        <option value="en">EN</option>
+                        <option value="am">አማ</option>
+                    </select>
+                </li>
+                
+                <li>
+                    <button onclick="localStorage.removeItem('isAdminAuthenticated'); window.location.href='login.html';" style="background: none; border: none; color: #ef4444; font-weight: bold; cursor: pointer; margin-left: 15px; font-size: 14px;">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </li>
+            </ul>
+        </nav>
+        <div class="clear-float"></div>
+    </header>
+
+    <main class="admin-wrapper">
+        <div class="admin-panel-card form-panel">
+            <h2 class="panel-title" data-key="adminAddTitle"><i class="fas fa-plus-circle"></i> Add New Product</h2>
+            <form id="admin-product-form" onsubmit="handleAdminProductSubmit(event)">
+                <div class="form-group">
+                    <label data-key="labelLabelEn">Product Name (English)</label>
+                    <input type="text" id="admin-p-name-en" required placeholder="e.g., iPad Pro">
+                </div>
+                <div class="form-group">
+                    <label data-key="labelLabelAm">Product Name (አማርኛ)</label>
+                    <input type="text" id="admin-p-name-am" required placeholder="ምሳሌ፡ አይፓድ ፕሮ">
+                </div>
+                <div class="form-group">
+                    <label data-key="labelPrice">Numerical Price (ETB)</label>
+                    <input type="number" id="admin-p-price" required placeholder="e.g., 125000">
+                </div>
+                <div class="form-group">
+                    <label data-key="labelImage">Image Filename</label>
+                    <input type="text" id="admin-p-image" required placeholder="e.g., ipad pro.jpg">
+                </div>
+                <button type="submit" class="btn-submit" data-key="btnPublish"><i class="fas fa-cloud-upload-alt"></i> Publish to Catalog</button>
+            </form>
+        </div>
+
+        <div class="admin-panel-card inventory-panel">
+            <h2 class="panel-title" data-key="adminInventoryTitle"><i class="fas fa-boxes"></i> Current Active Inventory Catalog</h2>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th data-key="thImage">Image</th>
+                        <th data-key="thName">Name (EN / AM)</th>
+                        <th data-key="thPrice">Price</th>
+                        <th data-key="thActions">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-inventory-tbody"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="script.js?v=2"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            renderAdminInventory();
+        });
+    </script>
+</body>
+</html>
